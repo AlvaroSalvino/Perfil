@@ -1,115 +1,71 @@
-/*=============== CHANGE BACKGROUND HEADER ===============*/
-const scrollHeader = () =>{
-    const header = document.getElementById('header')
-    // Add a class if the bottom offset is greater than 50 of the viewport
-    this.scrollY >= 50 ? header.classList.add('scroll-header') 
-                       : header.classList.remove('scroll-header')
-}
-window.addEventListener('scroll', scrollHeader)
+/* Tema claro/escuro */
+const raiz = document.documentElement
+const botaoTema = document.getElementById('tema')
 
-/*=============== SERVICES MODAL ===============*/
-const modalViews = document.querySelectorAll('.services__modal'),
-      modalBtns = document.querySelectorAll('.services__button'),
-      modalClose = document.querySelectorAll('.services__modal-close')
-
-let modal = function(modalClick){
-    modalViews[modalClick].classList.add('active-modal')
+const atualizarIcone = () => {
+    botaoTema.querySelector('i').className = raiz.dataset.tema === 'escuro' ? 'bx bx-sun' : 'bx bx-moon'
 }
 
-modalBtns.forEach((mb, i) =>{
-    mb.addEventListener('click', () =>{
-        modal(i)
-    })
-})
+const trocarTema = () => {
+    raiz.dataset.tema = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro'
+    try { localStorage.setItem('tema', raiz.dataset.tema) } catch (e) { }
+    atualizarIcone()
+}
 
-modalClose.forEach((mc) =>{
-    mc.addEventListener('click', () =>{
-        modalViews.forEach((mv) =>{
-            mv.classList.remove('active-modal')
-        })
-    })
-})
-
-/*=============== MIXITUP FILTER PORTFOLIO ===============*/
-let mixerPortifolio = mixitup('.work__container', {
-    selectors: {
-        target: '.work__card'
-    },
-    animation: {
-        duration: 300
+botaoTema.addEventListener('click', () => {
+    // Sem suporte no navegador, ou com movimento reduzido, a troca é imediata
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        trocarTema()
+        return
     }
-});
 
-/* Link active work */ 
-const linkWork = document.querySelectorAll('.work__item')
+    // O novo tema se espalha em círculo, do centro do botão até o canto mais distante
+    const { left, top, width, height } = botaoTema.getBoundingClientRect()
+    const x = left + width / 2
+    const y = top + height / 2
+    const raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
 
-function activeWork(){
-    linkWork.forEach(l => l.classList.remove('active-work'))
-        this.classList.add('active-work')
-}
-
-linkWork.forEach(l => l.addEventListener('click', activeWork))
-
-/*=============== SCROLL SECTIONS ACTIVE LINK ===============*/
-const sections = document.querySelectorAll('section[id]')
-    
-const scrollActive = () =>{
-  	const scrollDown = window.scrollY
-
-	sections.forEach(current =>{
-		const sectionHeight = current.offsetHeight,
-			  sectionTop = current.offsetTop - 58,
-			  sectionId = current.getAttribute('id'),
-			  sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
-
-		if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
-			sectionsClass.classList.add('active-link')
-		}else{
-			sectionsClass.classList.remove('active-link')
-		}                                                    
-	})
-}
-window.addEventListener('scroll', scrollActive)
-
-/*=============== LIGHT DARK THEME ===============*/ 
-const themeButton = document.getElementById('theme-button')
-const lightTheme = 'light-theme'
-const iconTheme = 'bx-sun'
-
-// Previously selected topic (if user selected)
-const selectedTheme = localStorage.getItem('selected-theme')
-const selectedIcon = localStorage.getItem('selected-icon')
-
-// We obtain the current theme that the interface has by validating the light-theme class
-const getCurrentTheme = () => document.body.classList.contains(lightTheme) ? 'dark' : 'light'
-const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'bx bx-moon' : 'bx bx-sun'
-
-// We validate if the user previously chose a topic
-if (selectedTheme) {
-  // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the light
-  document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](lightTheme)
-  themeButton.classList[selectedIcon === 'bx bx-moon' ? 'add' : 'remove'](iconTheme)
-}
-
-// Activate / deactivate the theme manually with the button
-themeButton.addEventListener('click', () => {
-    // Add or remove the light / icon theme
-    document.body.classList.toggle(lightTheme)
-    themeButton.classList.toggle(iconTheme)
-    // We save the theme and the current icon that the user chose
-    localStorage.setItem('selected-theme', getCurrentTheme())
-    localStorage.setItem('selected-icon', getCurrentIcon())
+    raiz.style.setProperty('--tema-x', `${x}px`)
+    raiz.style.setProperty('--tema-y', `${y}px`)
+    raiz.style.setProperty('--tema-raio', `${raio}px`)
+    document.startViewTransition(trocarTema)
 })
+atualizarIcone()
 
-/*=============== SCROLL REVEAL ANIMATION ===============*/
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '60px',
-    duration: 2500,
-    delay: 400,
-    // reset: true,
-})
+/* Menu no celular */
+const menu = document.getElementById('menu')
+const botaoMenu = document.getElementById('abrir-menu')
 
-sr.reveal('.home__data')
-sr.reveal('.home__handle', {delay: 700})
-sr.reveal('.home__social, .home__scroll', {delay: 900, origin: 'bottom'})
+const abrirMenu = (abrir) => {
+    menu.classList.toggle('aberto', abrir)
+    botaoMenu.setAttribute('aria-expanded', abrir)
+    botaoMenu.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu')
+}
+
+botaoMenu.addEventListener('click', () => abrirMenu(!menu.classList.contains('aberto')))
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) abrirMenu(false) })
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirMenu(false) })
+
+/* Animação de entrada */
+const observador = new IntersectionObserver((itens) => {
+    itens.forEach((item) => {
+        if (!item.isIntersecting) return
+        item.target.classList.add('visivel')
+        observador.unobserve(item.target)
+    })
+}, { threshold: .1 })
+
+document.querySelectorAll('.revela').forEach((el) => observador.observe(el))
+
+/* Link ativo no menu */
+const secoes = new IntersectionObserver((itens) => {
+    itens.forEach((item) => {
+        const link = menu.querySelector(`a[href="#${item.target.id}"]`)
+        if (!link) return
+        item.isIntersecting ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')
+    })
+}, { rootMargin: '-45% 0px -50% 0px' })
+
+document.querySelectorAll('section[id]').forEach((s) => secoes.observe(s))
+
+document.getElementById('ano').textContent = new Date().getFullYear()

@@ -3,430 +3,437 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="" type="image/x-icon">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link rel="stylesheet" href="">
-    <link rel="stylesheet" href="/assets/css/sytle.css">
-    <title> Alvaro S. Salvino </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alvaro Salvino · Desenvolvedor Full Stack & IA</title>
+    <meta name="description" content="Desenvolvedor full stack com IA aplicada. Sistemas sob medida para instituições e empresas, como a Faculdade Malta, a Leite Longá e os Jogos Escolares Parnaibanos.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Alvaro Salvino · Desenvolvedor Full Stack & IA">
+    <meta property="og:description" content="Sistemas sob medida que resolvem problemas reais.">
+    <meta property="og:url" content="https://perfil-alpha.vercel.app/">
+    <meta property="og:image" content="https://perfil-alpha.vercel.app/assets/img/asd.jpeg">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <script>
+        // Aplica o tema antes de desenhar a página, para não piscar
+        (function () {
+            var salvo;
+            try { salvo = localStorage.getItem('tema'); } catch (e) { }
+            var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
-    <header class="header" id="header">
-        <nav class="nav container"> <a href="" class="nav__logo">Alvaro Salvino</a>
-            <div class="nav__menu">
-                <ul class="nav__list">
-                    <li class="nav__item"> <a href="#home" class="nav__link active-link"> <i class='bx bx-home-alt'></i>
-                        </a> </li>
-                    <li class="nav__item"> <a href="#sobre" class="nav__link"> <i class='bx bx-user'></i> </a> </li>
-                    <li class="nav__item"> <a href="#habilidades" class="nav__link"> <i class='bx bx-book'></i> </a>
-                    </li>
-                    <li class="nav__item"> <a href="#trabalhos" class="nav__link"> <i
-                                class='bx bxs-briefcase-alt-2'></i> </a> </li>
-                    <li class="nav__item"> <a href="#contato" class="nav__link"> <i
-                                class='bx bx-message-square-detail'></i> </a> </li>
-                </ul>
-            </div> <i class='bx bx-moon change-theme' id="theme-button"></i>
-        </nav>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+        <div class="largura topo__linha">
+            <a href="#inicio" class="marca">alvaro<span>.</span>salvino</a>
+            <nav id="menu" class="menu" aria-label="Principal">
+                <a href="#projetos">Projetos</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#trajetoria">Trajetória</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#artigos">Artigos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <div class="topo__acoes">
+                <button type="button" class="icone" id="tema" aria-label="Alternar tema claro e escuro"><i class="bx bx-moon"></i></button>
+                <button type="button" class="icone icone--menu" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="riscos" aria-hidden="true"></span></button>
+            </div>
+        </div>
     </header>
-    <main class="main">
-        <section class="home section" id="home">
-            <div class="home__container container grid">
-                <div class="home__data"> <span class="home__greeting">Muito prazer, me chamo</span>
-                    <h1 class="home__name">Alvaro Salvino</h1>
-                    <h3 class="home__education">Desenvolvedor Full Stack · Soluções sob medida</h3>
-                    <!-- <div class="home__buttons"> <a download="" href="/assets/pdf/Alvaro - Desenvolvedor.pdf"
-                            class="button button--ghost"> Baixar CV </a> <a href="#sobre" class="button">Sobre mim</a>
-                    </div> -->
+
+    <main id="conteudo">
+
+        <section class="capa largura" id="inicio">
+            <div class="capa__texto">
+                <p class="rotulo">Alvaro Salvino · Desenvolvedor Full Stack & IA</p>
+                <h1>Software sob medida para <em>problemas reais</em>.</h1>
+                <p class="capa__resumo">Desenvolvo sistemas sob medida para instituições e empresas: cuido de todos os sistemas da Faculdade Malta, atendo a Leite Longá há mais de 4 anos e operei a gestão dos Jogos Escolares de Parnaíba, com mais de 4 mil atletas. Aplico IA (LLMs, agentes e RAG) quando ela resolve um problema real.</p>
+                <p class="capa__local"><i class="bx bx-map"></i> Teresina, PI · aberto a projetos remotos e híbridos</p>
+                <div class="acoes">
+                    <a class="botao" href="https://wa.me/5586981817318?text=Oi%2C%20estou%20procurando%20um%20desenvolvedor%21" target="_blank" rel="noopener"><i class="bx bxl-whatsapp"></i> Falar no WhatsApp</a>
+                    <a class="botao botao--linha" href="#projetos">Ver projetos <i class="bx bx-down-arrow-alt"></i></a>
                 </div>
-                <div class="home__handle"> <img src="/assets/img/asasf.jpeg" alt="Foto minha sem fundo"
-                        class="home__img"> </div>
-                <div class="home__social"> <a href="https://www.linkedin.com/in/alvaro-salvino/"
-                        class="home__social-link"> <i class='bx bxl-linkedin-square'></i> </a> <a
-                        href="https://github.com/AlvaroSalvino" class="home__social-link"> <i class='bx bxl-github'></i>
-                    </a> <a
-                        href="https://api.whatsapp.com/send?phone=5586981817318&Oi, estou procurando um desenvolvedor!"
-                        class="home__social-link"> <i class='bx bxl-whatsapp'></i> </a> </div> <a href="#sobre"
-                    class="home__scroll"> <i class='bx bx-mouse home__scroll-icon'></i> <span
-                        class="home__scroll-name">Rolar para baixo</span> </a>
-            </div>
-        </section>
-        <section class="about section" id="sobre"> <span class="section__subtitle">Apresentando-me</span>
-            <h2 class="section__title">Sobre mim</h2>
-            <div class="about__container container grid"> <img src="assets/img/asd.jpeg" alt="" class="about__img">
-                <div class="about__data">
-                    <div class="about__info">
-                        <div class="about__box"> <i class='bx bx-award about__icon'></i>
-                            <h3 class="about__title">Experiência</h3> <span class="about__subtitle">5+ anos na
-                                área</span>
-                        </div>
-                        <div class="about__box"> <i class='bx bx-briefcase-alt about__icon'></i>
-                            <h3 class="about__title">Jogos Escolares 2026</h3> <span class="about__subtitle">+4 mil
-                                atletas</span>
-                        </div>
-                        <div class="about__box"> <i class='bx bx-support about__icon'></i>
-                            <h3 class="about__title">Faculdade Malta</h3> <span class="about__subtitle">Todos os
-                                sistemas</span>
-                        </div>
-                    </div>
-                    <p class="about__description"> Sou desenvolvedor full stack e resolvo problemas reais com software.
-                        Na <b>Faculdade Malta</b>, sou o responsável por todos os sistemas da instituição: crio soluções
-                        próprias e mantenho sistemas de terceiros, como o ERP <b>TOTVS RM</b>.<br> <br> Também atuo como
-                        empreendedor, desenvolvendo software personalizado para eliminar as dores de cada cliente. Há
-                        mais de 4 anos trabalho com a <b>Leite Longá</b>, um dos grandes players de laticínios do
-                        Nordeste e o principal do Piauí.<br> <br> Em 2026 planejei, criei e operei o sistema de gestão
-                        esportiva dos <b>Jogos Escolares Parnaibanos</b>, com mais de 4 mil atletas. Formado em Análise
-                        e Desenvolvimento de Sistemas e Jogos Digitais (UNICV). </p> <a
-                        href="https://api.whatsapp.com/send?phone=5586981817318&Oi, estou procurando um desenvolvedor!"
-                        class="button">Contato</a>
+                <div class="redes">
+                    <a class="icone" href="https://www.linkedin.com/in/alvaro-salvino/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                    <a class="icone" href="https://github.com/AlvaroSalvino" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+                    <a class="icone" href="https://www.instagram.com/alvaro_salvino/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
                 </div>
             </div>
+            <figure class="capa__foto">
+                <img src="assets/img/asd.jpeg" alt="Retrato de Alvaro Salvino" width="648" height="735">
+            </figure>
         </section>
-        <section class="skills section" id="habilidades"> <span class="section__subtitle">Minhas habilidades com
-                tecnologias e ferramentas</span>
-            <h2 class="section__title">Minhas experiências</h2>
-            <div class="skills__container container grid">
-                <div class="skills__content">
-                    <h3 class="skills__title">Desenvolvedor Frontend</h3>
-                    <div class="skills__box">
-                        <div class="skills__group">
-                            <div class="skills__data"> <i class='bx bxl-html5'></i>
-                                <div>
-                                    <h3 class="skills__name">HTML</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-css3'></i>
-                                <div>
-                                    <h3 class="skills__name">CSS</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-javascript'></i>
-                                <div>
-                                    <h3 class="skills__name">JavaScript</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="bi bi-git"></i>
-                                <div>
-                                    <h3 class="skills__name">Git</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="bi bi-github"></i>
-                                <div>
-                                    <h3 class="skills__name">GitHub</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="bi bi-wordpress"></i>
-                                <div>
-                                    <h3 class="skills__name">WordPress</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="skills__group">
-                            <div class="skills__data"> <i class="bi bi-bootstrap-fill"></i>
-                                <div>
-                                    <h3 class="skills__name">Bootstrap</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-tailwind-css'></i>
-                                <div>
-                                    <h3 class="skills__name">Tailwind</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-react'></i>
-                                <div>
-                                    <h3 class="skills__name">React.js</h3> <span
-                                        class="skills__level">Intermediário</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-figma'></i>
-                                <div>
-                                    <h3 class="skills__name">Figma</h3> <span class="skills__level">Intermediário</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="devicon-laravel-original"></i>
-                                <div>
-                                    <h3 class="skills__name">Laravel</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="devicon-moodle-plain"></i>
-                                <div>
-                                    <h3 class="skills__name">Moodle</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+        <div class="numeros">
+            <dl class="largura numeros__grade">
+                <div><dt>em tecnologia</dt><dd>5+ anos</dd></div>
+                <div><dt>atletas nos Jogos Escolares 2026</dt><dd>+4 mil</dd></div>
+                <div><dt>com a Leite Longá</dt><dd>4+ anos</dd></div>
+                <div><dt>pelos sistemas da Faculdade Malta</dt><dd>Responsável</dd></div>
+            </dl>
+        </div>
+
+        <section class="secao largura" id="projetos">
+            <header class="secao__topo">
+                <p class="rotulo">Portfólio</p>
+                <h2>Projetos e experiência</h2>
+            </header>
+
+            <article class="destaque revela">
+                <div>
+                    <p class="selo">Projeto em destaque · 2026</p>
+                    <h3>49º Jogos Escolares Parnaibanos</h3>
+                    <p>Planejei, criei e operei o sistema de gestão esportiva da maior competição do calendário estudantil de Parnaíba (PI), promovida pela Prefeitura por meio das Secretarias Municipais de Esportes e de Educação.</p>
+                    <p>A competição começou em 25 de agosto de 2026, com jogos até 5 de setembro e encerramento em 10 de setembro. O sistema também entrega os dados do evento à Secretaria de Educação, contratante do projeto.</p>
                 </div>
-                <div class="skills__content">
-                    <h3 class="skills__title">Desenvolvedor Backend</h3>
-                    <div class="skills__box">
-                        <div class="skills__group">
-                            <div class="skills__data"> <i class='bx bxl-python'></i>
-                                <div>
-                                    <h3 class="skills__name">Python</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-php'></i>
-                                <div>
-                                    <h3 class="skills__name">PHP</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="devicon-csharp-plain-wordmark"></i>
-                                <div>
-                                    <h3 class="skills__name">C#</h3> <span class="skills__level">Intermediário</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-nodejs'></i>
-                                <div>
-                                    <h3 class="skills__name">Node Js</h3> <span class="skills__level">Básico</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-django'></i>
-                                <div>
-                                    <h3 class="skills__name">Django</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="devicon-unity-plain"></i>
-                                <div>
-                                    <h3 class="skills__name">Unity</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="skills__group">
-                            <div class="skills__data"> <i class='bx bx-data'></i>
-                                <div>
-                                    <h3 class="skills__name">TOTVS RM</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-flask'></i>
-                                <div>
-                                    <h3 class="skills__name">Flask</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-postgresql'></i>
-                                <div>
-                                    <h3 class="skills__name">Postgresql</h3> <span
-                                        class="skills__level">Intermediário</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="devicon-mysql-original"></i>
-                                <div>
-                                    <h3 class="skills__name">MySQL</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class='bx bxl-mongodb'></i>
-                                <div>
-                                    <h3 class="skills__name">MongoDB</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="devicon-sqlalchemy-plain"></i>
-                                <div>
-                                    <h3 class="skills__name">SQLAlchemy</h3> <span class="skills__level">Avançado</span>
-                                </div>
-                            </div>
-                            <div class="skills__data"> <i class="devicon-lua-plain"></i>
-                                <div>
-                                    <h3 class="skills__name">Lua</h3> <span class="skills__level">Intermediário</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <ul class="destaque__lista">
+                    <li>Cadastro e gestão de mais de 4 mil atletas</li>
+                    <li>Instituições de ensino inscritas</li>
+                    <li>Árbitros</li>
+                    <li>Transporte e administração do evento</li>
+                    <li>Dados para a Secretaria de Educação</li>
+                </ul>
+            </article>
+
+            <div class="midia revela">
+                <h4>Os Jogos Escolares na imprensa</h4>
+                <div class="midia__grade">
+                    <figure class="midia__larga">
+                        <iframe src="https://www.youtube-nocookie.com/embed/VqAVXQ9JukQ" title="TV Grande Mídia: Jogos Escolares Parnaibanos reúnem estudantes" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                        <figcaption>TV Grande Mídia</figcaption>
+                    </figure>
+                    <figure>
+                        <iframe src="https://www.youtube-nocookie.com/embed/z400rSw8I4c" title="TV Costa Norte: 49ª edição dos Jogos Escolares de Parnaíba" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                        <figcaption>TV Costa Norte</figcaption>
+                    </figure>
+                    <figure>
+                        <iframe src="https://www.youtube-nocookie.com/embed/JM0a0K3GlPc" title="TV Costa Norte: Jogos Escolares de Parnaíba" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                        <figcaption>TV Costa Norte</figcaption>
+                    </figure>
                 </div>
             </div>
+
+            <article class="caso revela">
+                <div class="caso__topo">
+                    <p class="selo">IA em produção · Faculdade Malta</p>
+                    <h3>LLMs no sistema de tickets da faculdade</h3>
+                    <p>Os chamados eram lidos e classificados um a um, e as respostas estavam espalhadas em regulamentos e editais. Com a equipe de tecnologia da Malta, integrei um assistente que classifica o ticket e sugere a resposta a partir dos documentos oficiais, citando a fonte. Uma pessoa revisa e aprova antes do envio.</p>
+                </div>
+                <dl class="caso__itens">
+                    <div><dt>Resultado</dt><dd>A triagem chega classificada e com resposta sugerida, e a equipe ganha tempo para os casos que precisam de atenção humana.</dd></div>
+                    <div><dt>Aprendizado</dt><dd>Cuidar dos documentos vem antes do prompt: documento ruim gera resposta ruim.</dd></div>
+                </dl>
+                <ul class="etiquetas etiquetas--leve">
+                    <li>Python</li><li>Django</li><li>Claude</li><li>RAG</li><li>PostgreSQL + pgvector</li>
+                </ul>
+                <a class="botao botao--linha" href="https://www.linkedin.com/pulse/como-integramos-llms-em-um-sistema-interno-de-uma-e-o-alvaro-salvino-79ade/" target="_blank" rel="noopener">Ler o artigo completo <i class="bx bx-link-external"></i></a>
+            </article>
+
+            <article class="caso revela">
+                <div class="caso__topo">
+                    <p class="selo">Produto próprio · em fase piloto</p>
+                    <h3>MeuFreguês</h3>
+                    <p>Gestão e frente de caixa para mercadinhos e outros comércios de bairro, com uma ou várias lojas. A loja continua vendendo, controlando o estoque e anotando o fiado mesmo sem internet. Quando a conexão volta, os dados sobem para a nuvem e o dono acompanha tudo de onde estiver, inclusive pelo celular.</p>
+                </div>
+                <dl class="caso__itens caso__itens--tres">
+                    <div><dt>No balcão</dt><dd>PDV com leitor de código de barras, venda por peso, Pix, cartão, dinheiro, fiado e cupom em impressora térmica.</dd></div>
+                    <div><dt>Na gestão</dt><dd>Estoque com validade por lote, caderneta de fiado com limite, relatórios em Excel e perfis para a equipe.</dd></div>
+                    <div><dt>De longe</dt><dd>Painel do dono por loja e aplicativo no celular com alertas de estoque baixo e validade.</dd></div>
+                </dl>
+                <div class="telas" tabindex="0" role="region" aria-label="Telas do MeuFreguês, role para o lado">
+                    <figure>
+                        <a href="assets/img/meufregues/pdv.jpg" target="_blank" rel="noopener"><img src="assets/img/meufregues/pdv.jpg" alt="Tela do MeuFreguês: Frente de caixa" width="1280" height="764" loading="lazy"></a>
+                        <figcaption>Frente de caixa</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/meufregues/inicio.jpg" target="_blank" rel="noopener"><img src="assets/img/meufregues/inicio.jpg" alt="Tela do MeuFreguês: Resumo do dia" width="1280" height="800" loading="lazy"></a>
+                        <figcaption>Resumo do dia</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/meufregues/celular-inicio.jpg" target="_blank" rel="noopener"><img src="assets/img/meufregues/celular-inicio.jpg" alt="Tela do MeuFreguês: No celular" width="390" height="760" loading="lazy"></a>
+                        <figcaption>No celular</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/meufregues/produtos.jpg" target="_blank" rel="noopener"><img src="assets/img/meufregues/produtos.jpg" alt="Tela do MeuFreguês: Produtos" width="1280" height="800" loading="lazy"></a>
+                        <figcaption>Produtos</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/meufregues/clientes.jpg" target="_blank" rel="noopener"><img src="assets/img/meufregues/clientes.jpg" alt="Tela do MeuFreguês: Clientes e fiado" width="1280" height="800" loading="lazy"></a>
+                        <figcaption>Clientes e fiado</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/meufregues/celular-clientes.jpg" target="_blank" rel="noopener"><img src="assets/img/meufregues/celular-clientes.jpg" alt="Tela do MeuFreguês: Fiado no celular" width="390" height="760" loading="lazy"></a>
+                        <figcaption>Fiado no celular</figcaption>
+                    </figure>
+                    <figure>
+                        <a href="assets/img/meufregues/relatorios.jpg" target="_blank" rel="noopener"><img src="assets/img/meufregues/relatorios.jpg" alt="Tela do MeuFreguês: Relatórios" width="1280" height="800" loading="lazy"></a>
+                        <figcaption>Relatórios</figcaption>
+                    </figure>
+                </div>
+                <p class="telas__nota">Telas de uma empresa de demonstração, com dados fictícios.</p>
+                <ul class="etiquetas etiquetas--leve">
+                    <li>Python</li><li>Django</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>SQLite</li><li>Celery</li><li>Docker</li><li>PWA</li>
+                </ul>
+            </article>
+
+            <div class="clientes">
+                <a class="cartao cartao--link revela" href="https://faculdademalta.edu.br" target="_blank" rel="noopener">
+                    <span class="cartao__imagem"><img src="https://faculdademalta.edu.br/static/assets/media/img/Jornada-do-aluno/conhe%C3%A7a_a_malta.png" alt="" loading="lazy"></span>
+                    <h3>Faculdade Malta <i class="bx bx-link-external"></i></h3>
+                    <p>Responsável por todos os sistemas da instituição: soluções próprias e manutenção do ERP TOTVS RM.</p>
+                </a>
+                <a class="cartao cartao--link revela" href="https://leitelonga.com.br" target="_blank" rel="noopener">
+                    <span class="cartao__imagem cartao__imagem--logo"><img src="https://leitelonga.com.br/static/assets/img/logo.png" alt="" loading="lazy"></span>
+                    <h3>Leite Longá <i class="bx bx-link-external"></i></h3>
+                    <p>Mais de 4 anos desenvolvendo sistemas sob medida para um dos maiores laticínios do Nordeste e o principal do Piauí.</p>
+                </a>
+            </div>
+
+            <article class="video revela">
+                <div>
+                    <p class="selo">Projeto público</p>
+                    <h3>Portal da Juventude de Teresina</h3>
+                    <p>Portal de serviços da Secretaria Municipal da Juventude (SEMJUV) de Teresina: vagas, cursos, empreendedorismo, geração de currículo e linhas de crédito em um só lugar. Atuei no planejamento e na arquitetura, como segundo líder técnico, junto com a PRODATER.</p>
+                    <a class="botao botao--linha" href="https://www.instagram.com/reel/DUEDZ-UCead/" target="_blank" rel="noopener">Assistir no Instagram <i class="bx bx-link-external"></i></a>
+                </div>
+                <iframe src="https://www.instagram.com/reel/DUEDZ-UCead/embed" title="Vídeo do projeto SEMJUV" loading="lazy" allowfullscreen></iframe>
+            </article>
         </section>
-        <section class="services section"> <span class="section__subtitle">Meus Serviços</span>
-            <h2 class="section__title">O que tenho a oferecer</h2>
-            <div class="services__container container grid">
-                <div class="services__card">
-                    <h3 class="services__title">Produto <br> Design</h3> <span class="services__button"> Veja mais <i
-                            class='bx bx-right-arrow-alt services__icon'></i> </span>
-                    <div class="services__modal">
-                        <div class="services__modal-content"> <i class='bx bx-x services__modal-close'></i>
-                            <h3 class="services__modal-title">Produto Design</h3>
-                            <p class="services__modal-description"> Embora minha especialidade seja o desenvolvimento
-                                Fullstack, possuo um profundo apreço pelo design de produtos e a importância de uma
-                                experiência de usuário impecável. </p>
-                            <ul class="services__modal-list">
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Desenvolvimento da interface do usuário. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Desenvolvimento de página web. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Elementos interativos. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Usabilidade de fácil percepção. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Design e elegancia para sua empresa. </p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="services__card">
-                    <h3 class="services__title">Funcionalidade <br> Eficiência</h3> <span class="services__button"> Veja
-                        mais <i class='bx bx-right-arrow-alt services__icon'></i> </span>
-                    <div class="services__modal">
-                        <div class="services__modal-content"> <i class='bx bx-x services__modal-close'></i>
-                            <h3 class="services__modal-title">Funcionalidade Eficiência</h3>
-                            <p class="services__modal-description"> Acredito que a verdadeira medida do sucesso de um
-                                software está em sua funcionalidade e eficiência. É crucial que as aplicações que
-                                desenvolvo não apenas cumpram seu propósito, mas o façam de maneira impecável, otimizada
-                                e com o mínimo de esforço para o usuário. </p>
-                            <ul class="services__modal-list">
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Compreensão profunda dos requisitos. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Arquitetura Clean e Modular. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Testes Rigorosos. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Otimização de Performance. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Manutenção e Evolução. </p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="services__card">
-                    <h3 class="services__title">Usabilidade <br> Simplicidade</h3> <span class="services__button"> Veja
-                        mais <i class='bx bx-right-arrow-alt services__icon'></i> </span>
-                    <div class="services__modal">
-                        <div class="services__modal-content"> <i class='bx bx-x services__modal-close'></i>
-                            <h3 class="services__modal-title">Usabilidade Simplicidade</h3>
-                            <p class="services__modal-description"> Um software pode ser funcional e eficiente, mas se
-                                não for intuitivo e fácil de usar, perde seu valor. Acredito que a usabilidade e a
-                                simplicidade são cruciais para uma experiência positiva do usuário, e me dedico a criar
-                                interfaces que sejam acessíveis e agradáveis para todos. </p>
-                            <ul class="services__modal-list">
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Design Centrado no Usuário. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Interface Limpa e Intuitiva. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Acessibilidade. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Documentação Concisa. </p>
-                                </li>
-                                <li class="services__modal-item"> <i class='bx bx-check services__modal-icon'></i>
-                                    <p class="services__modal-info"> Minimalismo Estratégico. </p>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+
+        <section class="secao largura" id="servicos">
+            <header class="secao__topo">
+                <p class="rotulo">Serviços</p>
+                <h2>O que tenho a oferecer</h2>
+            </header>
+            <div class="servicos">
+                <article class="cartao revela">
+                    <span class="cartao__num">01</span>
+                    <h3>Sistemas sob medida</h3>
+                    <p>Do levantamento à operação: planejo, desenvolvo e mantenho sistemas feitos para a rotina de cada cliente.</p>
+                    <ul>
+                        <li>Levantamento de requisitos</li>
+                        <li>ERPs e sistemas internos</li>
+                        <li>Portais e painéis de gestão</li>
+                        <li>APIs e integrações</li>
+                        <li>Aplicações web e mobile</li>
+                    </ul>
+                </article>
+                <article class="cartao revela">
+                    <span class="cartao__num">02</span>
+                    <h3>Integração e manutenção</h3>
+                    <p>Conecto e evoluo o que já existe, como o ERP TOTVS RM, sem parar a operação.</p>
+                    <ul>
+                        <li>Integração com ERP</li>
+                        <li>APIs e cobranças PIX</li>
+                        <li>Automação de processos (inclusive AWS)</li>
+                        <li>Evolução de sistemas legados</li>
+                        <li>Suporte contínuo</li>
+                    </ul>
+                </article>
+                <article class="cartao revela">
+                    <span class="cartao__num">03</span>
+                    <h3>Operação de ponta a ponta</h3>
+                    <p>Acompanho o sistema no ar durante todo o uso, como nos Jogos Escolares, com mais de 4 mil atletas cadastrados.</p>
+                    <ul>
+                        <li>Acompanhamento durante o evento</li>
+                        <li>Cadastros e relatórios</li>
+                        <li>Dados entregues ao contratante</li>
+                        <li>Documentação objetiva</li>
+                    </ul>
+                </article>
+                <article class="cartao revela">
+                    <span class="cartao__num">04</span>
+                    <h3>IA aplicada</h3>
+                    <p>IA ligada a um problema concreto, com dados cuidados e uma pessoa no circuito.</p>
+                    <ul>
+                        <li>Integração de LLMs a sistemas existentes</li>
+                        <li>Consulta a documentos com RAG</li>
+                        <li>Agentes de IA</li>
+                        <li>Automação de processos</li>
+                        <li>Respostas com fonte e revisão humana</li>
+                    </ul>
+                </article>
             </div>
         </section>
-        <section class="work section" id="trabalhos"> <span class="section__subtitle">Meu Portfólio</span>
-            <h2 class="section__title">Projetos e experiência</h2>
-            <div class="featured container">
-                <div class="featured__info"> <span class="featured__tag">Projeto em destaque · 2026</span>
-                    <h3 class="featured__title">49º Jogos Escolares Parnaibanos</h3>
-                    <p class="featured__text">Planejei, criei e operei o sistema de gestão esportiva da maior competição
-                        do calendário estudantil de Parnaíba (PI), promovida pela Prefeitura de Parnaíba, por meio das
-                        Secretarias Municipais de Esportes e de Educação. A competição começou em 25 de agosto de 2026,
-                        teve jogos até 5 de setembro e encerramento em 10 de setembro. O sistema também entrega os dados
-                        da competição ao contratante, a Secretaria de Educação.</p>
-                    <ul class="featured__list">
-                        <li><i class='bx bx-check'></i> Cadastro e gestão de mais de 4 mil atletas</li>
-                        <li><i class='bx bx-check'></i> Gestão das instituições de ensino inscritas</li>
-                        <li><i class='bx bx-check'></i> Cadastro e gestão de árbitros</li>
-                        <li><i class='bx bx-check'></i> Gestão do transporte público e da administração</li>
-                        <li><i class='bx bx-check'></i> Fornecimento de dados para a Secretaria de Educação</li>
+
+        <section class="secao largura" id="trajetoria">
+            <header class="secao__topo">
+                <p class="rotulo">Trajetória</p>
+                <h2>Do atendimento à engenharia de software</h2>
+            </header>
+            <ol class="linha-tempo">
+                <li class="revela">
+                    <p class="quando">jan. 2024 · atual</p>
+                    <div>
+                        <h3>Desenvolvedor Full Stack &amp; IA</h3>
+                        <p class="onde">Faculdade Malta</p>
+                        <p>Responsável pelos sistemas da instituição: crio soluções próprias, mantenho o ERP TOTVS RM e integro IA (LLMs, agentes e RAG) aos processos internos. Entre os projetos, o sistema de tickets com análise de dados em Python e o iMap, de gestão de projetos com geolocalização.</p>
+                    </div>
+                </li>
+                <li class="revela">
+                    <p class="quando">out. 2023 · jan. 2024</p>
+                    <div>
+                        <h3>Desenvolvedor Python Jr</h3>
+                        <p class="onde">A.S.S · projeto pontual</p>
+                        <p>Automação na AWS com Python: integração com o S3 via Boto3, scripts para criar e gerenciar recursos na nuvem e testes unitários e de integração.</p>
+                    </div>
+                </li>
+                <li class="revela">
+                    <p class="quando">out. 2022 · out. 2023</p>
+                    <div>
+                        <h3>De auxiliar administrativo a desenvolvedor Python</h3>
+                        <p class="onde">Hospital Oftalmed</p>
+                        <p>Criei o sistema de gestão hospitalar em Flask, com agendamento de consultas e relatórios (Pandas, NumPy e Matplotlib), e o site institucional em Django, com login seguro (Flask-Login e OAuth) e banco MySQL. Também planejei e montei a rede e a TI do novo prédio, do cabeamento aos equipamentos.</p>
+                    </div>
+                </li>
+                <li class="revela">
+                    <p class="quando">ago. 2018 · jul. 2022</p>
+                    <div>
+                        <h3>Representante de atendimento</h3>
+                        <p class="onde">AlmavivA do Brasil</p>
+                        <p>Quatro anos de cobrança, negociação e atendimento a clientes de telefonia e e-commerce. Aprendi o que as pessoas realmente esperam de um sistema.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="secao largura sobre" id="sobre">
+            <figure class="sobre__foto revela">
+                <img src="assets/img/asasf.jpeg" alt="Alvaro Salvino em um evento da comunidade Python" loading="lazy" width="494" height="805">
+            </figure>
+            <div class="revela">
+                <p class="rotulo">Sobre mim</p>
+                <h2>Quem está por trás dos sistemas</h2>
+                <p>Na <strong>Faculdade Malta</strong>, sou responsável pelos sistemas da instituição: crio soluções próprias, mantenho o ERP <strong>TOTVS RM</strong> e integro IA aos processos internos.</p>
+                <p>Sou fundador da <a class="texto-link" href="https://meuapp.dev.br" target="_blank" rel="noopener">Meu App</a>, onde desenvolvo software sob medida para resolver a dor de cada cliente. Há mais de 4 anos atendo a <strong>Leite Longá</strong>, um dos grandes laticínios do Nordeste e o principal do Piauí.</p>
+                <p>Em 2026 planejei, criei e operei o sistema de gestão esportiva dos <strong>Jogos Escolares Parnaibanos</strong>, com mais de 4 mil atletas.</p>
+                <p>Comecei no atendimento ao cliente, passei pela TI de um hospital e cheguei à engenharia de software. Esse caminho me ensinou a começar sempre pela necessidade de quem vai usar o sistema.</p>
+                <p>Formado em Análise e Desenvolvimento de Sistemas e em Jogos Digitais pela UniCV.</p>
+                <h4>Certificações</h4>
+                <ul class="etiquetas etiquetas--leve">
+                    <li>Python · FIAP, 80h (2023)</li><li>Formação Python Developer · DIO, 64h (2024)</li><li>Formação HTML Web Developer · DIO, 21h (2024)</li><li>Unity 3D · DIO (2023)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="secao largura" id="habilidades">
+            <header class="secao__topo">
+                <p class="rotulo">Tecnologias e ferramentas</p>
+                <h2>Minhas habilidades</h2>
+            </header>
+            <div class="habilidades">
+                <div class="cartao revela">
+                    <h3>IA aplicada</h3>
+                    <ul class="etiquetas">
+                        <li>LLMs</li><li>RAG</li><li>Agentes de IA</li><li>Claude</li><li>pgvector</li><li>Automação</li>
                     </ul>
                 </div>
-                <div class="featured__stats">
-                    <div><strong>+4 mil</strong><span>atletas</span></div>
-                    <div><strong>49ª</strong><span>edição</span></div>
-                    <div><strong>10</strong><span>dias de competição</span></div>
-                    <div><strong>Prefeitura</strong><span>de Parnaíba - PI</span></div>
+                <div class="cartao revela">
+                    <h3>Backend</h3>
+                    <ul class="etiquetas">
+                        <li>Python</li><li>Django</li><li>FastAPI</li><li>Flask</li><li>PHP</li><li>Laravel</li><li>Node.js</li><li>C#</li>
+                    </ul>
+                </div>
+                <div class="cartao revela">
+                    <h3>Frontend e mobile</h3>
+                    <ul class="etiquetas">
+                        <li>React</li><li>React Native</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind</li><li>Bootstrap</li>
+                    </ul>
+                </div>
+                <div class="cartao revela">
+                    <h3>Dados e ferramentas</h3>
+                    <ul class="etiquetas">
+                        <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>SQLAlchemy</li><li>Pandas</li><li>AWS S3</li><li>Git</li><li>GitHub</li><li>TOTVS RM</li><li>Moodle</li><li>WordPress</li><li>Figma</li><li>Unity</li><li>Lua</li>
+                    </ul>
                 </div>
             </div>
-            <div class="featured featured--video container">
-                <div class="featured__info"> <span class="featured__tag">Projeto público</span>
-                    <h3 class="featured__title">SEMJUV · Teresina</h3>
-                    <p class="featured__text">Participei de um projeto da Secretaria Municipal da Juventude de Teresina.
-                        Veja o vídeo.</p> <a target="_blank" href="https://www.instagram.com/reel/DUEDZ-UCead/"
-                        class="button">Assistir no Instagram</a>
-                </div> <iframe class="featured__video" src="https://www.instagram.com/reel/DUEDZ-UCead/embed"
-                    loading="lazy" allowfullscreen title="Vídeo do projeto SEMJUV"></iframe>
-            </div>
-            <div class="work__container container grid">
-                <a target="_blank" href="https://faculdademalta.edu.br" class="work__card mix website"> <img
-                        src="https://faculdademalta.edu.br/static/assets/media/img/Jornada-do-aluno/conhe%C3%A7a_a_malta.png"
-                        alt="" class="work__img">
-                    <h3 class="work__title">Faculdade Malta</h3>
-                    <p class="work__desc">Responsável por todos os softwares da instituição: criação própria e
-                        manutenção do ERP TOTVS RM.</p> <span class="work__button"> Ver <i
-                            class='bx bx-right-arrow-alt work__icon'></i> </span>
+        </section>
+
+        <section class="secao largura" id="artigos">
+            <header class="secao__topo">
+                <p class="rotulo">Artigos e código</p>
+                <h2>O que escrevo e publico</h2>
+            </header>
+            <div class="servicos artigos">
+                <a class="cartao cartao--link revela" href="https://www.linkedin.com/pulse/como-integramos-llms-em-um-sistema-interno-de-uma-e-o-alvaro-salvino-79ade/" target="_blank" rel="noopener">
+                    <h4>Artigo</h4>
+                    <h3>Como integramos LLMs em um sistema interno de uma faculdade</h3>
+                    <p>O problema, a arquitetura, o que deu certo e o que deu errado.</p>
                 </a>
-                <a target="_blank" href="https://leitelonga.com.br" class="work__card mix website"> <img
-                        src="https://leitelonga.com.br/static/assets/img/logo.png" alt="" class="work__img">
-                    <h3 class="work__title">Leite Longá</h3>
-                    <p class="work__desc">Mais de 4 anos desenvolvendo sistemas sob medida para um dos maiores
-                        laticínios do Nordeste.</p> <span class="work__button"> Ver <i
-                            class='bx bx-right-arrow-alt work__icon'></i> </span>
+                <a class="cartao cartao--link revela" href="https://www.linkedin.com/pulse/do-cabeamento-ao-c%C3%B3digo-o-que-aprendi-cuidando-da-ti-de-salvino-0ghne/" target="_blank" rel="noopener">
+                    <h4>Artigo</h4>
+                    <h3>Do cabeamento ao código</h3>
+                    <p>O que aprendi cuidando da TI de um hospital.</p>
+                </a>
+                <a class="cartao cartao--link revela" href="https://www.linkedin.com/pulse/de-atendente-call-center-engenheiro-software-alvaro-salvino-19lje/" target="_blank" rel="noopener">
+                    <h4>Artigo</h4>
+                    <h3>De atendente de call center a engenheiro de software</h3>
+                    <p>O caminho entre uma coisa e outra, e o que diria a quem vem de outra área.</p>
+                </a>
+                <a class="cartao cartao--link revela" href="https://github.com/AlvaroSalvino/api-efi-pay" target="_blank" rel="noopener">
+                    <h4>Código · Python</h4>
+                    <h3>api-efi-pay</h3>
+                    <p>API em Flask para cobranças PIX: autenticação, criação, consulta e gerenciamento.</p>
+                </a>
+                <a class="cartao cartao--link revela" href="https://github.com/AlvaroSalvino/imap" target="_blank" rel="noopener">
+                    <h4>Código · Python</h4>
+                    <h3>imap</h3>
+                    <p>Mapa interativo para gerenciar os polos da Faculdade Malta, com geolocalização automática.</p>
+                </a>
+                <a class="cartao cartao--link revela" href="https://github.com/AlvaroSalvino/Semana-da-enfermagem" target="_blank" rel="noopener">
+                    <h4>Código · Django</h4>
+                    <h3>Semana da Enfermagem</h3>
+                    <p>Formulário de inscrição para a Semana da Enfermagem, feito em Django.</p>
                 </a>
             </div>
         </section>
-        <section class="contact section" id="contato"> <span class="section__subtitle">Fale comigo</span>
-            <h2 class="section__title">Entre em contato</h2>
-            <div class="contact__container container grid">
-                <div class="contact__content">
-                    <h3 class="contact__title">Fale comigo</h3>
-                    <div class="contact__info">
-                        <div class="contact__card"> <i class='bx bx-mail-send contact__card-icon'></i>
-                            <h3 class="contact__card-title">E-mail</h3> <span
-                                class="contact__card-data">alvaro.salvino@gmail.com</span> <a
-                                href="mailto:alvarosalvino@gmail.com" target="_blank" class="contact__button"> Mande uma
-                                mensagem <i class='bx bx-right-arrow-alt contact__button-icon'></i> </a>
-                        </div>
-                        <div class="contact__card"> <i class='bx bxl-whatsapp contact__card-icon'></i>
-                            <h3 class="contact__card-title">Whatsapp</h3> <span class="contact__card-data">(86)
-                                98181-7318</span> <a
-                                href="https://api.whatsapp.com/send?phone=5586981817318&Oi, estou procurando um desenvolvedor!"
-                                target="_blank" class="contact__button"> Mande uma mensagem <i
-                                    class='bx bx-right-arrow-alt contact__button-icon'></i> </a>
-                        </div>
-                    </div>
+
+        <section class="secao largura" id="contato">
+            <div class="chamada revela">
+                <p class="rotulo">Contato</p>
+                <h2>Tem um problema para resolver?</h2>
+                <p>Me conte o que trava o seu dia a dia e vamos conversar sobre a solução.</p>
+                <div class="acoes">
+                    <a class="botao" href="https://wa.me/5586981817318?text=Oi%2C%20estou%20procurando%20um%20desenvolvedor%21" target="_blank" rel="noopener"><i class="bx bxl-whatsapp"></i> (86) 98181-7318</a>
+                    <a class="botao botao--linha" href="mailto:alvarosalvino@gmail.com"><i class="bx bx-envelope"></i> alvarosalvino@gmail.com</a>
                 </div>
             </div>
         </section>
     </main>
-    <footer class="footer">
-        <div class="footer__container container">
-            <h1 class="footer__title">Alvaro S. Salvino</h1>
-            <ul class="footer__list">
-                <li> <a href="#sobre" class="footer__link">Sobre</a> </li>
-                <li> <a href="#trabalhos" class="footer__link">Projetos</a> </li>
-                <li> <a href="https://api.whatsapp.com/send?phone=5586981817318&Oi, estou procurando um desenvolvedor!"
-                        class="footer__link" target="_blank">Contato</a> </li>
-            </ul>
-            <ul class="footer__social"> <a
-                    href="https://api.whatsapp.com/send?phone=5586981817318&Oi, estou procurando um desenvolvedor!"
-                    target="_blank" class="footer__social-link"> <i class='bx bxl-whatsapp footer__social-icon'></i>
-                </a> <a href="https://www.linkedin.com/in/alvaro-salvino/" target="_blank" class="footer__social-link">
-                    <i class='bx bxl-linkedin-square footer__social-icon'></i> </a> <a
-                    href="https://www.instagram.com/alvaro_salvino/" target="_blank" class="footer__social-link"> <i
-                        class='bx bxl-instagram footer__social-icon'></i> </a> </ul> <span class="footer__copy"> &#169;
-                Alvaro Salvino. Todos os direitos reservados </span>
-        </div>
+
+    <footer class="rodape largura">
+        <span>© <span id="ano">2026</span> Alvaro S. Salvino</span>
+        <a href="#inicio">Voltar ao topo ↑</a>
     </footer>
-    <script src="assets/js/scrollreveal.min.js"></script>
-    <script src="assets/js/mixitup.min.js"></script>
+
     <script src="assets/js/main.js"></script>
+    <script>
+        /* Aberta direto do arquivo, a página não informa a origem e o YouTube recusa o player (erro 153).
+           Nesse caso, cada player vira um link para o vídeo. */
+        if (!location.protocol.startsWith('http')) {
+            document.querySelectorAll('iframe[src*="youtube"]').forEach((player) => {
+                const link = document.createElement('a')
+                link.href = 'https://www.youtube.com/watch?v=' + player.src.split('/embed/')[1]
+                link.target = '_blank'
+                link.rel = 'noopener'
+                link.className = 'botao botao--linha'
+                link.textContent = 'Assistir no YouTube: ' + player.title
+                player.replaceWith(link)
+            })
+        }
+    </script>
 </body>
 
 </html>
