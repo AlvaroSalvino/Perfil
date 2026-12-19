@@ -9,5 +9,3 @@ Publicado em https://perfil-alpha.vercel.app
 - `assets/js/main.js`: tema, menu e animações
 
 Para ver localmente, abra o `index.html` no navegador.
-
-A versão anterior do layout está na tag `v1-layout-original`.
